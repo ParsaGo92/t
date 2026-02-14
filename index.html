@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>کوییز علوم نهم – فصل ۷</title>
+  <meta name="description" content="آزمون تعاملی فصل هفتم «فسیل‌ها و گذشتهٔ زمین» برای دانش‌آموزان پایهٔ نهم">
+  <link rel="stylesheet" href="/style.css" />
+  <svg style="display: none;">
+    <defs>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="M 5 12 L 10 17 L 19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-cross" viewBox="0 0 24 24">
+        <path d="M 6 6 L 18 18 M 18 6 L 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24">
+        <path d="M 12 3 L 14.6 10.2 L 22 10.9 L 16.5 16 L 18.2 23.5 L 12 19.8 L 5.8 23.5 L 7.5 16 L 2 10.9 L 9.4 10.2 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-flag" viewBox="0 0 24 24">
+        <path d="M 5 2 L 5 22 M 5 2.5 L 17 5.5 L 5.5 9.5 L 18 12.5 L 5.5 16 L 17 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-stamp" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.5,1.5" />
+        <path d="M 9 12 L 10.5 14 L 15 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-next" viewBox="0 0 24 24">
+        <path d="M 8 6 L 14 12 L 8 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-prev" viewBox="0 0 24 24">
+        <path d="M 16 6 L 10 12 L 16 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-retry" viewBox="0 0 24 24">
+        <path d="M 4 12 Q 4 8 8 6 L 8 2 M 20 12 Q 20 16 16 18 L 16 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 6 7 Q 9 5 12 5 Q 17 5 20 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-exit" viewBox="0 0 24 24">
+        <path d="M 5 4 L 19 4 L 19 20 L 5 20 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 15 12 L 9 12 M 12 9 L 12 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+    </defs>
+  </svg>
+</head>
+<body>
+
+  <div class="startScreen" id="startScreen">
+    <div class="startFrame">
+      <img src="/assets/girl.png" alt="شروع آزمون" class="startImage" data-testid="img-start-character">
+      <h2 class="startTitle" data-testid="text-start-title">کوییز علوم</h2>
+      <p class="startSubtitle" data-testid="text-start-subtitle">فصل هفتم — فسیل‌ها و گذشتهٔ زمین</p>
+      
+      <div class="inputGroup">
+        <label class="inputLabel" for="userName" data-testid="label-name">قبلش بگو اسمت چیه</label>
+        <input 
+          type="text" 
+          id="userName" 
+          class="inputField" 
+          placeholder="مثلاً: مانیا" 
+          data-testid="input-name"
+          autocomplete="off"
+        />
+        <p class="inputError" id="nameError" data-testid="text-name-error"></p>
+      </div>
+      
+      <button class="btnStartQuiz" id="startBtn" data-testid="button-start-quiz" disabled>شروع آزمون</button>
+    </div>
+  </div>
+
+  <div class="startScreen" id="blockedScreen" style="display: none;">
+    <div class="startFrame blockedFrame">
+      
+      <h2 class="blockedTitle">آزمون انجام شده</h2>
+      
+      <p class="blockedText" id="blockedWarningText">شما قبلاً این آزمون را انجام داده‌اید. هر کاربر فقط یک‌بار می‌تواند در این آزمون شرکت کند.</p>
+      
+      <button class="btnViewResult" id="viewResultBtn">مشاهده نتیجه</button>
+
+    </div>
+  </div>
+
+  <main class="quizPage" id="quizScreen" style="display: none;">
+    <div class="pageWrapper">
+      <div class="quizContainer">
+        
+        <header class="quizHeader">
+          <p class="userGreeting" id="userGreeting" data-testid="text-user-greeting"></p>
+          <h1 data-testid="text-quiz-title">کوییز علوم</h1>
+          <p data-testid="text-quiz-subtitle">فصل ۷: فسیل‌ها و گذشتهٔ زمین</p>
+        </header>
+
+        <section class="quizMain">
+          <div class="characterArea">
+            <img id="illus" src="/assets/girl.png" alt="تصویر درسی" class="characterImage" data-testid="img-character">
+          </div>
+
+          <article class="questionArea">
+            
+            <div class="progressSection">
+              <div class="qNumber" id="qno" data-testid="text-question-number">۱ / ۲۰</div>
+              <div class="progressBar">
+                <div class="progressFill" id="bar"></div>
+              </div>
+            </div>
+
+            <h2 class="questionTitle" id="question" data-testid="text-question">...</h2>
+            <p class="questionGuide" id="hint" data-testid="text-hint">یکی از گزینه‌ها درست است.</p>
+
+            <div class="choicesContainer" id="options" data-testid="container-options"></div>
+
+            <div class="actionsBar">
+              <span class="currentScore" id="status" data-testid="text-score">۰</span>
+              <button class="btnNext" id="nextBtn" data-testid="button-next">بعدی</button>
+            </div>
+
+            <div class="resultSection" id="final">
+              <div class="resultsContainer">
+                
+                <div class="result-header">
+                  <h2 class="result-title">نتیجه آزمون</h2>
+                </div>
+
+                <!-- Main Score - HERO -->
+                <div class="scoreCardHero">
+                  <div class="scoreNumber"><span id="scoreValue">۰</span><span class="scoreMax"> از ۲۰</span></div>
+                  <div class="scoreUser"><span id="userNameResult"></span></div>
+                </div>
+
+                <!-- Stats - Text only, no icons -->
+                <div class="statsCard">
+                  <div class="statRow">
+                    <span class="statLabel">زمان:</span>
+                    <span class="statValue" id="timeSpent">۰۰:۰۰</span>
+                  </div>
+                  <div class="statRow">
+                    <span class="statLabel">درست:</span>
+                    <span class="statValue" id="correctCount">۰</span>
+                  </div>
+                  <div class="statRow">
+                    <span class="statLabel">غلط:</span>
+                    <span class="statValue" id="wrongCount">۰</span>
+                  </div>
+                </div>
+
+                <!-- Divider -->
+                <div class="result-divider"></div>
+
+                <!-- Feedback message -->
+                <div class="feedbackBox">
+                  <p id="feedbackMessage">این نتیجه ثبت شده است.</p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="result-actions">
+                  <button class="btn btn--neutral" id="viewLeaderboardBtn">دیدن جدول رتبه‌بندی</button>
+                  <button class="btn btn--analysis" id="viewAnalysisBtn">تحلیل پاسخ‌ها</button>
+                </div>
+
+                <!-- Analysis Modal/Section -->
+                <div class="analysisSection" id="analysisContainer" style="display: none;">
+                  <div class="analysisHeader">
+                    <h3 class="analysisTitle">تحلیل عملکرد شما</h3>
+                    <p class="analysisSubtitle">بررسی سوال‌های درست و نادرست</p>
+                  </div>
+                  
+                  <div class="analysisContent">
+                    <div id="topicAnalysisList" class="topicList"></div>
+                    
+                    <div class="wrongQuestionsBox">
+                      <h4 class="wrongTitle">سوال‌هایی که نیاز به تمرین دارند</h4>
+                      <div id="wrongQuestionsList" class="wrongList"></div>
+                    </div>
+
+                    <div class="insightBox">
+                      <p id="analysisInsightText"></p>
+                    </div>
+                  </div>
+                  
+                  <button class="btn btn--neutral" id="closeAnalysisBtn">بازگشت</button>
+                </div>
+
+                <!-- Hidden Leaderboard Section -->
+                <div class="leaderboardSection" id="leaderboardContainer" style="display: none;">
+                  <h3 class="leaderboardTitle">مقام‌بندی</h3>
+                  <div class="leaderboardList" id="leaderboardList"></div>
+                  <div class="userRankBox">
+                    <span class="userRankLabel">جایگاه تو:</span>
+                    <span class="userRankValue" id="userRankValue">—</span>
+                  </div>
+                  <button class="btn btn--neutral" id="closeLeaderboardBtn">بازگشت</button>
+                </div>
+
+              </div>
+            </div>
+
+          </article>
+        </section>
+
+        <footer class="pageFooter">
+          <div class="footerDecor"></div>
+          <p data-testid="text-footer">آزمون فصل هفتم — علوم نهم</p>
+        </footer>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="/script.js"></script>
+</body>
+</html>
